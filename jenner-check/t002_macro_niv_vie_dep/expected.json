@@ -1,0 +1,23 @@
+{
+  "_captured_at": "2026-12-04T17:27:34.010184Z",
+  "_captured_run_id": "r_709a85f80427498487a495ba63e73bf5",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.INDICATEUR_PAUVRETE has 5 observations and 2 variables.",
+    "NOTE: The data set WORK.RESULTATS_DNB has 5 observations and 2 variables.",
+    "NOTE: PROC SQL ",
+    "NOTE: PROC SQL statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [
+      "Apparent symbolic reference DEP not resolved.",
+      "Apparent symbolic reference MED not resolved."
+    ],
+    "runtime_warnings": []
+  }
+}

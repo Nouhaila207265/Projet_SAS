@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_niv_vie_dep",
+  "source_file": "Programme/script_projet.sas",
+  "source_blob_sha": "1090822d7e4bd3274e7521c468e310231ca1d218",
+  "source_commit": "c391763b643d0465dac2bb3416fa31836dac4e99",
+  "notes": "%niv_vie_dep macro (lines 182-192) called against small inline samples of indicateur_pauvrete and resultats_dnb; accented text restored from the double-encoded source"
+}
