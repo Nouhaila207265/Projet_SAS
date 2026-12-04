@@ -1,0 +1,53 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          options validvarname=any; /* names with spaces and accents, as PROC IMPORT creates them */
+NOTE: Option VALIDVARNAME changed to ANY.
+4
+5          /* sample of the joined table the analysis reads */
+6          data fusion_data;
+7            length "Secteur d'enseignement"n $8;
+8            input "Médiane du niveau vie (€)"n Taux_de_réussite "Secteur d'enseignement"n $;
+9            datalines;
+40         ;
+41         run;
+NOTE: DATA WORK.FUSION_DATA
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.FUSION_DATA has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         proc corr data=fusion_data;
+44         var "Médiane du niveau vie (€)"n Taux_de_réussite;
+45         run;
+NOTE: PROC CORR data=WORK.FUSION_DATA
+
+46
+47         proc reg data=fusion_data corr;
+48         model Taux_de_réussite="Médiane du niveau vie (€)"n /clb cli clm;
+49         plot Taux_de_réussite*"Médiane du niveau vie (€)"n /pred;
+50         plot residual.*"Médiane du niveau vie (€)"n;
+51         run;
+52
+53         /* T Test */
+54         proc ttest data=fusion_data;
+NOTE: PROC REG data=WORK.FUSION_DATA
+
+NOTE: PROC REG: processed 1 job(s) in batch
+55          var Taux_de_réussite;
+56          class "Secteur d'enseignement"n;
+57         run;
+NOTE: PROC TTEST data=WORK.FUSION_DATA
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/reg_plot.svg
+NOTE: ODS plot written: ./ods_output/reg_plot1.svg

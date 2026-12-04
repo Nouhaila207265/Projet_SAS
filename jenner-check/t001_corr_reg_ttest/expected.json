@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T17:27:33.996762Z",
+  "_captured_run_id": "r_8595e4e3d23a4c0f9f59d09c54d57c76",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FUSION_DATA has 30 observations and 3 variables.",
+    "NOTE: PROC CORR data=WORK.FUSION_DATA",
+    "NOTE: PROC REG data=WORK.FUSION_DATA",
+    "NOTE: PROC REG: processed 1 job(s) in batch"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
